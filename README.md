@@ -47,3 +47,10 @@ negation-taxonomy/
 └── docs/
     └── framework.md     # extended theoretical notes
 ```
+
+## Testing
+
+Install dependencies with `python -m pip install -r requirements.txt`, then
+run `python -m pytest -q` for rule examples, CLI behavior, and annotation
+handling. Use `python src/audit.py --hard` alongside the tests when changing
+rule order: the hard cases document current gaps, not independent validation.

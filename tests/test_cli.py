@@ -22,7 +22,7 @@ ENV = {**os.environ, "COLUMNS": "200", "NO_COLOR": "1", "TERM": "dumb"}
 def run_cli(*args):
     return subprocess.run(
         [sys.executable, str(CLI), *args],
-        capture_output=True, text=True, env=ENV,
+        capture_output=True, text=True, env=ENV, cwd=ROOT, timeout=15,
     )
 
 
@@ -53,8 +53,17 @@ def test_cli_requires_text_argument():
 def test_audit_runs():
     proc = subprocess.run(
         [sys.executable, str(ROOT / "src" / "audit.py"), "--hard"],
-        capture_output=True, text=True, env=ENV,
+        capture_output=True, text=True, env=ENV, cwd=ROOT, timeout=15,
     )
     assert proc.returncode == 0, proc.stderr
     assert "Confusion" in proc.stdout
     assert "Order-dependent" in proc.stdout
+
+
+def test_corrective_restatement_overrides_lexical_evaluation():
+    # Both the corrective δ pattern and the ε cue "not bad" match.
+    # The corrective pattern must win when an explicit restatement follows.
+    proc = run_cli("--text", "Not bad — actually, it's excellent.")
+    assert proc.returncode == 0, proc.stderr
+    assert "δ" in proc.stdout
+    assert "ε" not in proc.stdout
