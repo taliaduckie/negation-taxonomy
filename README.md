@@ -30,6 +30,21 @@ python src/annotate.py data/probe/stance_vs_speech_act.txt --report
 | Expressive | ε | Encodes speaker stance | "That's not great." |
 | Discourse | δ | Corrects or cancels | "I didn't say she *stole* it." |
 
+## What the isolated reply misses
+
+The rule-based classifier sees only the target utterance. It currently reports
+the same τ token match for “No.” in both of these exchanges:
+
+| Prior turn | Target | Possible function in this exchange |
+| --- | --- | --- |
+| “Is the office open?” | “No.” | Rejecting the proposition that it is open. |
+| “Would you like some more coffee?” | “No.” | Declining an offer. |
+
+The match does not tell us which conversational function the reply has.
+By contrast, “No, I said Thursday.” contains an explicit restatement that
+the current rules mark δ. These examples describe how the rules behave;
+they do not establish a general taxonomy of refusals or corrections.
+
 ## Project Structure
 ```
 negation-taxonomy/

@@ -67,3 +67,15 @@ def test_corrective_restatement_overrides_lexical_evaluation():
     assert proc.returncode == 0, proc.stderr
     assert "δ" in proc.stdout
     assert "ε" not in proc.stdout
+
+
+@pytest.mark.parametrize("text,symbol", [
+    ("No.", "τ"),
+    ("No, I said Thursday.", "δ"),
+])
+def test_no_token_alone_vs_explicit_restatement(text, symbol):
+    # Token fallback for bare "no" is not evidence of its discourse function.
+    proc = run_cli("--text", text)
+    assert proc.returncode == 0, proc.stderr
+    assert symbol in proc.stdout
+    assert ("corrective restatement" in proc.stdout) == (symbol == "δ")
