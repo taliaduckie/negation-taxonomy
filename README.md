@@ -30,6 +30,24 @@ python src/annotate.py data/probe/stance_vs_speech_act.txt --report
 | Expressive | ε | Encodes speaker stance | "That's not great." |
 | Discourse | δ | Corrects or cancels | "I didn't say she *stole* it." |
 
+## Crosswalk to the broader negation taxonomy
+
+This repository's three symbols name heuristic **types**, while the broader
+taxonomy asks three independent questions about a particular use in context:
+
+| Dimension | Question | How it relates to the rule labels |
+| --- | --- | --- |
+| Transparency | How directly can the addressee tell that a denial or refusal is being made? | Explicit negators can make a τ denial easy to see, but an explicit δ correction can be just as transparent. |
+| Propositional engagement | Does the reply directly take up the proposition on the table, or act on something else, such as an offer or wording? | τ often targets a proposition; δ often targets wording, attribution or a presupposition. Either can explicitly address an issue raised by a prior speaker. |
+| Deniability | How much room does the speaker have to disavow the inferred negative move? | Some ε hedges leave room for retreat; ε does not guarantee deniability, and an explicit rejection may leave little. |
+
+For example, “No” after a yes/no factual question can be a transparent denial
+of a proposition; after a coffee offer it can be an equally transparent
+decline without denying that proposition. An isolated τ flag cannot decide
+between them. In the broader framework, the same Greek symbols have also
+been used for dimension scores; that reuse does not map each type to one
+dimension. The CLI does not implement the dimension scores.
+
 ## What the isolated reply misses
 
 The rule-based classifier sees only the target utterance. It currently reports
